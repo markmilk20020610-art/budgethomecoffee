@@ -291,7 +291,7 @@ def simple_page(cfg, base, *, slug, title, description, body_md, active=""):
     content = f'''<div class="wrap narrow page-simple"><nav class="breadcrumb"><a href="{base}/">Home</a> <span>/</span> {esc(title)}</nav><h1>{esc(title)}</h1><div class="prose">{md_to_html(body_md)}</div></div>'''
     return layout(cfg, base, title=title, description=description, canonical_path=f"/{slug}/", content=content, active=active)
 
-def legal_pages(cfg):
+def legal_pages(cfg, base=""):
     email = cfg.get("contact_email", "")
     brand = cfg["brand"]
     return {
@@ -315,7 +315,7 @@ Every guide starts with the method, the ratio and the gear we used. We avoid vag
 
 {brand} is written by the {cfg['author']['name']}. We are coffee enthusiasts, not certified baristas or medical professionals. Nothing on this site is medical advice.
 
-Questions or corrections? [Contact us]({cfg['base_path']}/contact/)."""),
+Questions or corrections? [Contact us]({base}/contact/)."""),
         "contact": dict(title="Contact", description=f"Get in touch with the {brand} editorial team.",
             body=f"""## Get in touch
 
@@ -376,11 +376,11 @@ We recommend gear based on published specifications, hands-on use where stated, 
 
 ## Affiliate links
 
-Some links on this site are affiliate links. See our [Affiliate Disclosure]({cfg['base_path']}/affiliate-disclosure/).
+Some links on this site are affiliate links. See our [Affiliate Disclosure]({base}/affiliate-disclosure/).
 
 ## Accuracy
 
-We aim to keep every guide accurate and updated, but brewing results depend on your beans, grinder, water and technique. If you spot an error, please [contact us]({cfg['base_path']}/contact/) and we will correct it.
+We aim to keep every guide accurate and updated, but brewing results depend on your beans, grinder, water and technique. If you spot an error, please [contact us]({base}/contact/) and we will correct it.
 
 ## External links
 
@@ -519,7 +519,7 @@ def build(local=False):
         urls.append((f"/posts/{p['slug']}/", p.get("updated", p["date"]), "0.9"))
 
     # ---- static pages
-    for slug, d in legal_pages(cfg).items():
+    for slug, d in legal_pages(cfg, base).items():
         write(f"{slug}/", simple_page(cfg, base, slug=slug, title=d["title"], description=d["description"], body_md=d["body"], active=d.get("active", "")))
         urls.append((f"/{slug}/", datetime.date.today().isoformat(), "0.3"))
 

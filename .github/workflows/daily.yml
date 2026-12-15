@@ -1,6 +1,8 @@
 name: Daily blog publish
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 7 * * *"          # 07:00 UTC = 15:00 Beijing time, every day
   workflow_dispatch:
@@ -25,6 +27,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -42,11 +45,20 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
+          if [ -z "$DEEPSEEK_API_KEY" ]; then
+            echo "::warning::DEEPSEEK_API_KEY secret is not set - skipping article generation and deploying the existing site."
+            exit 0
+          fi
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python scripts/generate.py --count "${{ github.event.inputs.count || 1 }}" --dry-run
           else
             python scripts/generate.py --count "${{ github.event.inputs.count || 1 }}"
           fi
+
+      - name: QA check
+        run: |
+          python scripts/build.py --local
+          python scripts/check_site.py
 
       - name: Build static site
         run: python scripts/build.py

@@ -188,6 +188,53 @@ Return a JSON object with EXACTLY these keys:
  "faq": [{{"q": string, "a": string}} x 5]
 }}"""
 
+def sanitize_body(md, valid_slugs):
+    """Keep only relative internal links that point to existing posts; strip external links."""
+    def repl(m):
+        text, url = m.group(1), m.group(2)
+        mm = re.match(r"^\.\./([a-z0-9\-]+)/?$", url)
+        if mm and mm.group(1) in valid_slugs:
+            return f"[{text}](../{mm.group(1)}/)"
+        return text
+    md = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", repl, md)
+    return md
+
+def fix_meta(desc, keyword):
+    desc = re.sub(r"\s+", " ", (desc or "").strip())
+    if len(desc) > 158:
+        cut = desc[:155]
+        cut = cut[:cut.rfind(" ")].rstrip(",;:- ")
+        desc = cut + "."
+    if len(desc) < 70 and keyword:
+        desc = (desc + f" Practical tips for {keyword}, with ratios, times and fixes.").strip()
+    return desc
+
+def expand_if_short(cfg, data, item, related, api_key, model, min_words=1100, max_words=1650):
+    words = len(re.findall(r"\b\w+\b", data.get("body_md", "")))
+    if words >= min_words:
+        return data
+    try:
+        msgs = [{"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt(cfg, item, related)},
+                {"role": "assistant", "content": json.dumps(data, ensure_ascii=False)},
+                {"role": "user", "content": f"The body_md is only {words} words, which is too short. Expand it to {max_words} words (keep the same keyword, title and structure, add concrete numbers, steps, examples and one more H2 section). Return the COMPLETE JSON object again with all keys."}]
+        resp = call_deepseek(msgs, api_key, model, max_tokens=5000)
+        content = resp["choices"][0]["message"]["content"]
+        try:
+            d2 = json.loads(content)
+        except Exception:
+            m = re.search(r"\{.*\}", content, re.S)
+            d2 = json.loads(m.group(0)) if m else None
+        if d2 and len(re.findall(r"\b\w+\b", d2.get("body_md", ""))) > words:
+            u1 = data.get("usage", {}); u2 = resp.get("usage", {})
+            d2["usage"] = {"total_tokens": (u1.get("total_tokens") or 0) + (u2.get("total_tokens") or 0)}
+            nw = len(re.findall(r"\b\w+\b", d2.get("body_md", "")))
+            print(f"    expanded {words} -> {nw} words")
+            return d2
+    except Exception as e:
+        print("    expand failed, keeping original:", e)
+    return data
+
 def generate_one(cfg, item, api_key, model, dry=False):
     existing = load_posts()
     used = {p.get("target_keyword", "").lower() for p in existing}
@@ -229,6 +276,11 @@ def generate_one(cfg, item, api_key, model, dry=False):
     data.setdefault("takeaways", [])
     data.setdefault("affiliate", False)
     data["body_md"] = data.get("body_md", "").strip()
+    valid_slugs = {p["slug"] for p in existing}
+    if not dry:
+        data = expand_if_short(cfg, data, item, related, api_key, model)
+    data["body_md"] = sanitize_body(data.get("body_md", "").strip(), valid_slugs)
+    data["meta_description"] = fix_meta(data.get("meta_description", ""), item["keyword"])
     words = len(re.findall(r"\b\w+\b", data["body_md"]))
     data["reading_minutes"] = max(3, round(words / 220))
     today = datetime.date.today().isoformat()
@@ -256,6 +308,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--keyword", default="")
+    ap.add_argument("--cluster", default="Brewing Ratios")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
@@ -277,7 +330,7 @@ def main():
     existing = load_posts()
     used = {p.get("target_keyword", "").lower() for p in existing}
     if a.keyword:
-        todo = [{"keyword": a.keyword, "cluster": "Brewing Ratios", "intent": "informational", "hint": ""}]
+        todo = [{"keyword": a.keyword, "cluster": a.cluster, "intent": "informational", "hint": ""}]
     else:
         todo = [it for it in queue if it["keyword"].lower() not in used][:a.count]
     if not todo:

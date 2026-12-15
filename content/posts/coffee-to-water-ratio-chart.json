@@ -1,31 +1,58 @@
 {
- "slug": "coffee-to-water-ratio-chart",
  "title": "Coffee to Water Ratio: The Only Chart You Need",
+ "slug": "coffee-to-water-ratio-chart",
  "meta_description": "Use this simple coffee-to-water ratio chart for pour-over, French press, cold brew and drip. Grams, tablespoons, cups and brew times included.",
  "excerpt": "A no-nonsense coffee-to-water ratio chart for every brew method, with grams, tablespoons, cups and brew times you can actually use.",
- "date": "2026-12-15",
- "updated": "2026-12-15",
  "cluster": "Brewing Ratios",
- "tags": ["coffee to water ratio", "pour over", "french press", "cold brew", "brewing basics"],
+ "tags": [
+  "coffee to water ratio",
+  "pour over",
+  "french press",
+  "cold brew",
+  "brewing basics"
+ ],
  "target_keyword": "coffee to water ratio",
- "keywords": ["coffee to water ratio", "coffee ratio chart"],
+ "keywords": [
+  "coffee to water ratio",
+  "coffee ratio chart"
+ ],
  "cover": "covers/coffee-to-water-ratio-chart.svg",
  "cover_alt": "Coffee to water ratio chart for pour over, French press and cold brew",
- "reading_minutes": 4,
- "word_count": 720,
+ "reading_minutes": 5,
+ "word_count": 1107,
  "affiliate": false,
  "takeaways": [
   "Start with 1:16 (60 g coffee per liter of water) for drip and pour-over.",
-  "Use 1:15 for French press and 1:8 for cold brew concentrate.",
+  "Use 1:15 for French press, 1:14 for AeroPress and 1:8 for cold brew concentrate.",
   "Weigh coffee in grams when you can; a kitchen scale is the cheapest upgrade in coffee.",
-  "If a cup tastes sour, grind finer or brew longer; if it tastes bitter, grind coarser."
+  "If a cup tastes sour, grind finer or brew longer; if it tastes bitter, grind coarser.",
+  "Change one variable at a time and keep a short log so you know what actually worked."
  ],
- "body_md": "If your coffee tastes weak, sour or bitter, the problem is usually the ratio before it is the beans. This chart gives you a reliable starting point for every common brew method, plus the adjustments to make when a cup is not quite right.\n\n## What the coffee-to-water ratio means\n\nA ratio of **1:16** means one part coffee by weight to sixteen parts water. With 20 g of coffee, you use 320 g (ml) of water. Weight is more accurate than scoops because ground coffee settles differently from bean to bean.\n\nIf you do not own a scale yet, use this rough conversion: one level tablespoon of ground coffee is about 5-7 g, and one standard cup is 240 ml.\n\n## Coffee-to-water ratio chart\n\n| Brew method | Ratio | Coffee | Water | Brew time |\n|---|---|---|---|---|\n| Pour-over (V60, Chemex) | 1:16 | 22 g | 350 g | 2:30-3:30 |\n| Drip coffee maker | 1:16 | 60 g | 1 L | 4-6 min |\n| French press | 1:15 | 30 g | 450 g | 4 min |\n| AeroPress | 1:14 | 16 g | 220 g | 1:30-2:00 |\n| Moka pot | 1:10 | 18 g | 180 g | 3-5 min |\n| Cold brew concentrate | 1:8 | 100 g | 800 g | 14-18 h |\n| Cold brew ready-to-drink | 1:15 | 60 g | 900 g | 14-18 h |\n\nThese numbers are starting points. A darker roast often tastes better slightly stronger (1:15), while a light roast can shine at 1:17.\n\n## Why 1:16 is the default for most people\n\nThe Specialty Coffee Association's golden cup standard sits around 55 g of coffee per liter of water, which is close to 1:18, and most home brewers land between 1:15 and 1:17. **1:16** is easy to remember and works with almost every method: 60 g per liter, or 15 g for a 240 ml mug.\n\n## How to scale any ratio\n\n- **To find coffee:** divide the water weight by the ratio. 500 g of water at 1:16 = 31 g of coffee.\n- **To find water:** multiply the coffee weight by the ratio. 20 g of coffee at 1:16 = 320 g of water.\n- **To change strength:** move one step at a time. Going from 1:16 to 1:15 adds about 7 percent more coffee.\n\n## How to fix a cup that tastes wrong\n\n| Taste | Likely cause | First fix |\n|---|---|---|\n| Sour, sharp, thin | Under-extracted | Grind finer or brew 15-20 seconds longer |\n| Bitter, dry, ashy | Over-extracted | Grind coarser or lower the water temperature |\n| Weak but not sour | Too much water | Tighten the ratio, e.g. 1:16 to 1:15 |\n| Strong and harsh | Too little water | Loosen the ratio, e.g. 1:15 to 1:16 |\n\nChange one variable at a time. If you change the ratio and the grind together, you will not know which one fixed the cup.\n\n> A cheap 0.1 g kitchen scale will improve your coffee more than any new brewer. Weigh the coffee, then weigh the water.\n\n## Bottom line\n\nStart at 1:16 for drip and pour-over, 1:15 for French press and 1:8 for cold brew concentrate. Weigh your coffee, keep a simple log of ratio and grind for a week, and adjust from there.",
+ "body_md": "If your coffee tastes weak, sour or bitter, the problem is usually the ratio before it is the beans. This chart gives you a reliable starting point for every common brew method, plus the adjustments to make when a cup is not quite right.\n\n## What the coffee-to-water ratio means\n\nA ratio of **1:16** means one part coffee by weight to sixteen parts water. With 20 g of coffee, you use 320 g (ml) of water. Weight is more accurate than scoops because ground coffee settles differently from bean to bean, and a heaped tablespoon of fine grounds can weigh nearly twice as much as a level tablespoon of coarse grounds.\n\nIf you do not own a scale yet, use this rough conversion: one level tablespoon of ground coffee is about 5-7 g, and one standard cup is 240 ml. That is fine for getting started, but a $10 to $15 digital kitchen scale with 1 g resolution is the single cheapest upgrade in home coffee, and it removes most of the guesswork from every recipe below.\n\n## Coffee-to-water ratio chart\n\n| Brew method | Ratio | Coffee | Water | Brew time |\n|---|---|---|---|---|\n| Pour-over (V60, Chemex) | 1:16 | 22 g | 350 g | 2:30-3:30 |\n| Drip coffee maker | 1:16 | 60 g | 1 L | 4-6 min |\n| French press | 1:15 | 30 g | 450 g | 4 min |\n| AeroPress | 1:14 | 16 g | 220 g | 1:30-2:00 |\n| Moka pot | 1:10 | 18 g | 180 g | 3-5 min |\n| Cold brew concentrate | 1:8 | 100 g | 800 g | 14-18 h |\n| Cold brew ready-to-drink | 1:15 | 60 g | 900 g | 14-18 h |\n\nThese numbers are starting points, not laws. A darker roast often tastes better slightly stronger (1:15), while a light roast can shine at 1:17. Water temperature matters too: aim for 195-205 F (90-96 C) for most methods, and slightly cooler for dark roasts so you do not pull out bitterness.\n\n## Why 1:16 is the default for most people\n\nThe Specialty Coffee Association's golden cup standard sits around 55 g of coffee per liter of water, which is close to 1:18, and most home brewers land between 1:15 and 1:17. **1:16** is easy to remember and works with almost every method: 60 g per liter, or 15 g for a 240 ml mug. It also scales cleanly, so a 12-cup drip batch (about 1.4 L) needs 88 g of coffee.\n\nFor a single mug of drip coffee, 15 g of coffee and 240 g of water is a good target. If you like a stronger cup, move to 1:15 (16 g per 240 g). If your coffee tastes muddy or heavy, move to 1:17 (14 g per 240 g).\n\n## How to scale any ratio\n\n- **To find coffee:** divide the water weight by the ratio. 500 g of water at 1:16 = 31 g of coffee.\n- **To find water:** multiply the coffee weight by the ratio. 20 g of coffee at 1:16 = 320 g of water.\n- **To change strength:** move one step at a time. Going from 1:16 to 1:15 adds about 7 percent more coffee.\n\nWorked examples:\n\n- 1:16 with 18 g of coffee = 288 g of water (about 1.2 cups).\n- 1:15 with 30 g of coffee = 450 g of water (a two-cup French press).\n- 1:8 with 100 g of coffee = 800 g of water (about 1 L of cold brew concentrate).\n\n## Step-by-step: dialing in a pour-over at 1:16\n\n1. Weigh 22 g of coffee and grind it to a medium-fine texture, like table salt.\n2. Rinse the paper filter with hot water, then discard the rinse water and tare the scale.\n3. Add the grounds, start the timer, and pour 45 g of water at 200 F (93 C) to bloom for 30 seconds.\n4. Pour in slow circles up to 150 g by 1:00, then to 350 g by 1:45.\n5. Let it drain until about 3:00. The total brew time should land between 2:30 and 3:30.\n\nIf the drawdown is much faster than 2:30, grind finer. If it stalls past 4:00, grind coarser. For a full walkthrough, see our [pour-over coffee ratio guide](../coffee-to-water-ratio-pour-over/).\n\n## How to fix a cup that tastes wrong\n\n| Taste | Likely cause | First fix |\n|---|---|---|\n| Sour, sharp, thin | Under-extracted | Grind finer or brew 15-20 seconds longer |\n| Bitter, dry, ashy | Over-extracted | Grind coarser or lower the water temperature |\n| Weak but not sour | Too much water | Tighten the ratio, e.g. 1:16 to 1:15 |\n| Strong and harsh | Too little water | Loosen the ratio, e.g. 1:15 to 1:16 |\n\nChange one variable at a time. If you change the ratio and the grind together, you will not know which one fixed the cup. Keep a short log for a week: date, coffee brand, ratio, grind setting, water temperature, and a one-word taste note. Patterns show up fast.\n\n## Adjusting the ratio for roast level and method\n\nLight roasts are denser and less soluble, so they often need a slightly tighter ratio and hotter water: try 1:15.5 at 205 F (96 C). Dark roasts are more soluble and can turn bitter quickly, so try 1:16.5 at 195 F (90 C).\n\nFor immersion methods like French press, the ratio and the steep time do most of the work. A 1:15 ratio with a 4-minute steep gives a full-bodied cup; if it tastes muddy, grind coarser before you change the ratio. Our [French press ratio guide](../best-french-press-ratio/) covers steep times and cup sizes in more detail.\n\nFor cold brew, the ratio is the main variable. A 1:8 concentrate is meant to be diluted with water or milk, usually one part concentrate to one or two parts water. If you prefer a ready-to-drink cold brew, use about 1:15 and plan on a 14 to 18 hour steep. See our [cold brew ratio by weight](../cold-brew-ratio-by-weight/) for concentrate versus ready-to-drink comparisons.\n\n## Bottom line\n\nStart at 1:16 for drip and pour-over, 1:15 for French press, 1:14 for AeroPress and 1:8 for cold brew concentrate. Weigh your coffee and water, keep a simple log of ratio and grind for a week, and adjust one variable at a time. A good ratio will not fix bad beans, but it will make good beans taste like they should.",
  "faq": [
-  {"q": "How many tablespoons of coffee per cup of water?", "a": "At 1:16, a 240 ml cup needs about 15 g of coffee, which is roughly 2 to 3 level tablespoons depending on the grind. A scale is more accurate."},
-  {"q": "Is 1:15 or 1:16 stronger?", "a": "1:15 is stronger because there is more coffee per unit of water. Move toward 1:15 if your cup tastes weak, and toward 1:17 if it tastes too heavy."},
-  {"q": "What ratio should I use for cold brew?", "a": "Use 1:8 for a concentrate you dilute with water or milk, and about 1:15 if you want a ready-to-drink cold brew."},
-  {"q": "Does the ratio change for espresso?", "a": "Espresso is usually dialed in by dose and yield rather than water ratio: a common starting point is 18 g of coffee producing 36 g of espresso in 25 to 30 seconds."},
-  {"q": "Do I need a scale to make good coffee?", "a": "No, but it is the cheapest upgrade you can make. Volume scoops vary by 30 percent or more, so a scale removes a lot of guesswork."}
- ]
+  {
+   "q": "How many tablespoons of coffee per cup of water?",
+   "a": "At 1:16, a 240 ml cup needs about 15 g of coffee, which is roughly 2 to 3 level tablespoons depending on the grind. A scale is more accurate."
+  },
+  {
+   "q": "Is 1:15 or 1:16 stronger?",
+   "a": "1:15 is stronger because there is more coffee per unit of water. Move toward 1:15 if your cup tastes weak, and toward 1:17 if it tastes too heavy."
+  },
+  {
+   "q": "What ratio should I use for cold brew?",
+   "a": "Use 1:8 for a concentrate you dilute with water or milk, and about 1:15 if you want a ready-to-drink cold brew."
+  },
+  {
+   "q": "Does the ratio change for espresso?",
+   "a": "Espresso is usually dialed in by dose and yield rather than water ratio: a common starting point is 18 g of coffee producing 36 g of espresso in 25 to 30 seconds."
+  },
+  {
+   "q": "Do I need a scale to make good coffee?",
+   "a": "No, but it is the cheapest upgrade you can make. Volume scoops vary by 30 percent or more, so a scale removes a lot of guesswork."
+  }
+ ],
+ "usage": {
+  "total_tokens": 4652
+ },
+ "date": "2026-12-15"
 }
