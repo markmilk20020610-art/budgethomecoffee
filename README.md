@@ -1,11 +1,11 @@
 # Budget Home Coffee — 全自动英文博客（D 盘本地运行）
 
-零成本英文内容站：DeepSeek 写稿 → Python 生成静态站 → GitHub Actions 每天定时发布到 GitHub Pages → IndexNow 推送 → 后续接 AdSense / Monetag。
+零成本英文内容站：DeepSeek 写稿 → Python 生成静态站 → GitHub Actions 每周一/三/五 自动出草稿 PR → 你点 Merge 即发布到 GitHub Pages → IndexNow 推送 → 后续接 AdSense / Monetag。
 
 - **品牌名**：Budget Home Coffee（咖啡预算入门站，定位 "Cafe-quality coffee at home, without the $1,000 price tag."）
 - **已上线地址（GitHub Pages，免费）**：https://markmilk20020610-art.github.io/budgethomecoffee/
 - **仓库**：https://github.com/markmilk20020610-art/budgethomecoffee （已推送 main，Pages 已开启 workflow 部署）
-- **免费域名申请（进行中）**：`budgethomecoffee.is-a.dev` 的记录文件已推到你的 fork 分支 `add-budgethomecoffee`，点此开 PR：https://github.com/is-a-dev/register/compare/main...markmilk20020610-art:register:add-budgethomecoffee?expand=1
+- **免费域名申请（PR 已提交，等待维护者合并）**：https://github.com/is-a-dev/register/pull/65852
 - **免费升级域名**：`https://budgethomecoffee.is-a.dev`（is-a.dev 免费子域名，见下文）
 - **现金成本**：¥0（GitHub 仓库 + Actions + Pages 全免费；DeepSeek 约 ¥0.02–0.05/篇）
 - **运行位置**：全部在 `D:\workbuddy存储\2026-12-15-10-10-13\autoblog\`
@@ -26,7 +26,7 @@ autoblog/
 │  ├─ set_domain.py       切换域名（base_url / base_path / CNAME）
 ├─ public/                会被复制到站点根目录（CNAME 等）
 ├─ deploy/is-a.dev.json   申请免费 is-a.dev 子域名的记录文件
-├─ .github/workflows/daily.yml   每天 07:00 UTC 自动写稿→构建→部署
+├─ .github/workflows/daily.yml   Blog ops：周一/三/五 07:00 UTC 出草稿 PR；合并到 main 即自动部署
 ├─ run_daily.bat          Windows 本地一键：生成 1 篇 + 构建
 ├─ preview.bat            本地预览 http://localhost:8080
 ├─ dist/                  生产构建结果（base_path=/budgethomecoffee）
@@ -79,7 +79,23 @@ git push -u origin main
 5. 仓库 **Actions → Daily blog publish → Run workflow**：`count` 填 `3` 手动跑一次。
 6. 完成后访问：`https://markmilk20020610-art.github.io/budgethomecoffee/`
 
-之后每天北京时间 15:00 自动生成 1 篇并上线。
+之后每周一/三/五 北京时间 15:00 自动生成 1 篇草稿并开一个审核 PR（见下文「审核制运营」）。
+
+## 审核制运营（你只负责审核，其余全自动）
+
+工作流 `Blog ops (draft 3x/week + deploy on merge)` 有两个 job：
+
+| Job | 触发 | 做什么 |
+|---|---|---|
+| `draft` | 每周一/三/五 07:00 UTC（北京 15:00）或手动 Run workflow | 切到 `drafts` 分支 → DeepSeek 按 `keywords.txt` 写 1 篇 → 自动 QA → 提交并推送 → 自动开/更新一个 `drafts → main` 的 PR |
+| `deploy` | 有提交进入 `main`（也就是你合并了 PR） | 再跑一次 QA → 构建 → 发布 GitHub Pages → 推送 IndexNow |
+
+你的日常只有一步：**打开仓库的 Pull requests → 看 `Draft for review: YYYY-MM-DD` → 点 Merge pull request**。
+- 点 **Merge** = 发布上线（约 1 分钟后站点更新，deploy job 自动跑完）。
+- 点 **Close** = 不要这几篇草稿；下一次定时任务会从 `main` 重新开干净的 `drafts` 分支。
+- 一个 PR 没合并之前，下一次定时任务会继续往同一个 `drafts` 分支追加新草稿并刷新这个 PR。
+- 想临时多写几篇：Actions → Blog ops → Run workflow，`count` 填 1–3。
+- 需要人工看什么：标题/内容是否符合定位、有没有事实错误；排版、SEO、内链、FAQ、Schema、sitemap 都由 QA 自动保证（`scripts/check_site.py` 报错即不会提 PR）。
 
 ## 第三步（可选）：免费升级成更像样的域名 budgethomecoffee.is-a.dev
 
@@ -121,9 +137,10 @@ git add -A && git commit -m "chore: use budgethomecoffee.is-a.dev" && git push
 - [x] 品牌与站点：Budget Home Coffee，15 篇英文文章覆盖 6 个内容簇（全部 ≥1100 词、5 FAQ、表格、内链、封面）
 - [x] 本地 `.env` 已写入 DeepSeek key；QA 检查 `scripts/check_site.py` 通过（0 错误）
 - [x] GitHub 仓库 `budgethomecoffee` 已创建并推送，Pages 已上线
-- [ ] **在 GitHub 仓库 Settings → Secrets and variables → Actions 添加 `DEEPSEEK_API_KEY`**（不填的话每日定时任务只会跳过生成并重新部署现有内容）
-- [ ] 打开 is-a.dev PR 并等合并（链接见上）；合并后执行 `set_domain.py` 切换
+- [x] GitHub Actions Secret `DEEPSEEK_API_KEY` 已添加（2026-12-15）
+- [x] 已向 is-a.dev 提交 PR：https://github.com/is-a-dev/register/pull/65852 （等维护者合并；合并后执行 `set_domain.py` 切换）
+- [x] 工作流已改为审核制：每周一/三/五 自动出草稿 PR，你 Merge 即发布
 - [ ] 用 GSC / Bing Webmaster 验证站点、提交 sitemap（`https://markmilk20020610-art.github.io/budgethomecoffee/sitemap.xml`）
 - [ ] 把 `config.json` 的 `contact_email` 改成你常用的邮箱（当前是 GitHub 邮箱）
 - [ ] 文章满 20–30 篇后申请 AdSense；同步注册 Payoneer 与 Amazon Associates
-- [ ] 每日自动任务：仓库 Actions → Daily blog publish（已配置每天 07:00 UTC / 北京 15:00，可手动 Run workflow）
+- [ ] 定时草稿任务：Actions → Blog ops (draft 3x/week + deploy on merge)（周一/三/五 07:00 UTC = 北京 15:00，可手动 Run workflow）
