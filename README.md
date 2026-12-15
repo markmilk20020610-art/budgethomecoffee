@@ -5,8 +5,8 @@
 - **品牌名**：Budget Home Coffee（咖啡预算入门站，定位 "Cafe-quality coffee at home, without the $1,000 price tag."）
 - **已上线地址（GitHub Pages，免费）**：https://markmilk20020610-art.github.io/budgethomecoffee/
 - **仓库**：https://github.com/markmilk20020610-art/budgethomecoffee （已推送 main，Pages 已开启 workflow 部署）
-- **免费域名申请（PR 已提交，等待维护者合并）**：https://github.com/is-a-dev/register/pull/65852
-- **免费升级域名**：`https://budgethomecoffee.is-a.dev`（is-a.dev 免费子域名，见下文）
+- **免费域名结论（2026-12-15）**：is-a.dev 已撤申请（其条款只收「软件开发相关 + 非商业」站点，咖啡博客不符合，PR #65852 已由我们说明并关闭）
+- **域名策略**：先用 GitHub Pages 地址（免费、已收录、IndexNow 正常）；免费通用子域 `eu.org` 可作备选（见下文）；有预算后第一时间买 `budgethomecoffee.com`
 - **现金成本**：¥0（GitHub 仓库 + Actions + Pages 全免费；DeepSeek 约 ¥0.02–0.05/篇）
 - **运行位置**：全部在 `D:\workbuddy存储\2026-12-15-10-10-13\autoblog\`
 
@@ -97,24 +97,23 @@ git push -u origin main
 - 想临时多写几篇：Actions → Blog ops → Run workflow，`count` 填 1–3。
 - 需要人工看什么：标题/内容是否符合定位、有没有事实错误；排版、SEO、内链、FAQ、Schema、sitemap 都由 QA 自动保证（`scripts/check_site.py` 报错即不会提 PR）。
 
-## 第三步（可选）：免费升级成更像样的域名 budgethomecoffee.is-a.dev
+## 第三步（可选）：域名升级（is-a.dev 已放弃，改用 eu.org 或直接买 .com）
 
-> is-a.dev 是面向开发者的免费子域名（不是买的 .com，但比 `github.io/xxx` 更像独立品牌），通过 GitHub PR 申请。
+**为什么放弃 is-a.dev**：is-a.dev 的 PR 模板要求勾选「网站与软件开发相关」且「非商业用途」。本站在做咖啡内容 + 未来接 AdSense/联盟，两条都不符合，硬勾会被维护者拒；PR #65852 已说明原因并关闭（记录保留在 `deploy/is-a.dev.json`，仅作参考）。
 
-1. 你的账号已有 `register` 仓库 fork（is-a.dev/register）。
-2. 在该 fork 的 `domains/` 目录新建 `budgethomecoffee.json`，内容复制 `deploy/is-a.dev.json`（已写好：CNAME → `markmilk20020610-art.github.io`）。
-3. 向 `is-a-dev/register` 提 PR，等维护者合并（通常 1–7 天）。
-4. 合并后执行：
+替代路线，按推荐顺序：
+
+1. **先不动**（当前方案）：`https://markmilk20020610-art.github.io/budgethomecoffee/` 完全免费、可被 Google/Bing 收录、IndexNow 正常推送。SEO 起步阶段这不是瓶颈。
+2. **免费通用子域 `eu.org`**（可选，需等人工审批，可能数周）：`budgethomecoffee.eu.org`。它接受个人/非商业内容站，但不支持 CNAME 直连，需要先把 NS 指到 Cloudflare 免费 DNS，再在 Cloudflare 里加 CNAME → `markmilk20020610-art.github.io`。要做时告诉我，我来配置。
+3. **有收入/预算后直接买 `budgethomecoffee.com`**（约 $10/年，Cloudflare/Porkbun 注册）：一步到位，AdSense 审核通过率也更高。切换只需：
 
 ```bash
-python scripts/set_domain.py --url https://budgethomecoffee.is-a.dev --cname budgethomecoffee.is-a.dev
+python scripts/set_domain.py --url https://budgethomecoffee.com --cname budgethomecoffee.com
 python scripts/build.py
-git add -A && git commit -m "chore: use budgethomecoffee.is-a.dev" && git push
+git add -A && git commit -m "chore: switch to budgethomecoffee.com" && git push
 ```
 
-5. 仓库 Settings → Pages → Custom domain 填 `budgethomecoffee.is-a.dev` 保存（会读取 public/CNAME）。
-
-以后有收入了再买 `budgethomecoffee.com`（约 $10/年），同样用 `set_domain.py` 一行切换。
+然后在仓库 Settings → Pages → Custom domain 填 `budgethomecoffee.com` 保存（会读取 `public/CNAME`），并在域名商处加 CNAME/A 记录。
 
 ## 第四步：接入广告联盟
 
@@ -138,9 +137,9 @@ git add -A && git commit -m "chore: use budgethomecoffee.is-a.dev" && git push
 - [x] 本地 `.env` 已写入 DeepSeek key；QA 检查 `scripts/check_site.py` 通过（0 错误）
 - [x] GitHub 仓库 `budgethomecoffee` 已创建并推送，Pages 已上线
 - [x] GitHub Actions Secret `DEEPSEEK_API_KEY` 已添加（2026-12-15）
-- [x] 已向 is-a.dev 提交 PR：https://github.com/is-a-dev/register/pull/65852 （等维护者合并；合并后执行 `set_domain.py` 切换）
+- [x] is-a.dev PR #65852 已提并按条款说明关闭（is-a.dev 只收软件开发+非商业站，不适合咖啡博客）；域名策略见「第三步」
 - [x] 工作流已改为审核制：每周一/三/五 自动出草稿 PR，你 Merge 即发布
 - [ ] 用 GSC / Bing Webmaster 验证站点、提交 sitemap（`https://markmilk20020610-art.github.io/budgethomecoffee/sitemap.xml`）
 - [ ] 把 `config.json` 的 `contact_email` 改成你常用的邮箱（当前是 GitHub 邮箱）
 - [ ] 文章满 20–30 篇后申请 AdSense；同步注册 Payoneer 与 Amazon Associates
-- [ ] 定时草稿任务：Actions → Blog ops (draft 3x/week + deploy on merge)（周一/三/五 07:00 UTC = 北京 15:00，可手动 Run workflow）
+- [x] 定时草稿任务：Actions → Blog ops (draft 3x/week + deploy on merge)（周一/三/五 07:00 UTC = 北京 15:00，可手动 Run workflow）；已实测：定时/手动触发出稿→QA→自动开/更新审核 PR #1（现有 2 篇草稿）；push 到 main 的 deploy（QA→构建→Pages→IndexNow）也已跑通
