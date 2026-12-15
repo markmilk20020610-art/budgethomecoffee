@@ -3,7 +3,9 @@
 零成本英文内容站：DeepSeek 写稿 → Python 生成静态站 → GitHub Actions 每天定时发布到 GitHub Pages → IndexNow 推送 → 后续接 AdSense / Monetag。
 
 - **品牌名**：Budget Home Coffee（咖啡预算入门站，定位 "Cafe-quality coffee at home, without the $1,000 price tag."）
-- **当前免费地址**：`https://markmilk20020610-art.github.io/budgethomecoffee/`
+- **已上线地址（GitHub Pages，免费）**：https://markmilk20020610-art.github.io/budgethomecoffee/
+- **仓库**：https://github.com/markmilk20020610-art/budgethomecoffee （已推送 main，Pages 已开启 workflow 部署）
+- **免费域名申请（进行中）**：`budgethomecoffee.is-a.dev` 的记录文件已推到你的 fork 分支 `add-budgethomecoffee`，点此开 PR：https://github.com/is-a-dev/register/compare/main...markmilk20020610-art:register:add-budgethomecoffee?expand=1
 - **免费升级域名**：`https://budgethomecoffee.is-a.dev`（is-a.dev 免费子域名，见下文）
 - **现金成本**：¥0（GitHub 仓库 + Actions + Pages 全免费；DeepSeek 约 ¥0.02–0.05/篇）
 - **运行位置**：全部在 `D:\workbuddy存储\2026-12-15-10-10-13\autoblog\`
@@ -114,10 +116,14 @@ git add -A && git commit -m "chore: use budgethomecoffee.is-a.dev" && git push
 - IndexNow key 文件已生成在站点根目录（`c0ffee2026budgetbrew4d7a9e1f3b6c.txt`）。
 - 合规页已备齐：About / Contact / Privacy Policy / Disclaimer / Terms / Affiliate Disclosure。
 
-## 待办（人工）
+## 当前状态（2026-12-15）
 
-- [ ] 把 DeepSeek key 填入 `.env` 和 GitHub Secret
-- [ ] 建 GitHub 仓库并推送、开启 Pages、跑一次 Actions
-- [ ] 用 GSC / Bing Webmaster 验证站点、提交 sitemap（`/sitemap.xml`）
+- [x] 品牌与站点：Budget Home Coffee，15 篇英文文章覆盖 6 个内容簇（全部 ≥1100 词、5 FAQ、表格、内链、封面）
+- [x] 本地 `.env` 已写入 DeepSeek key；QA 检查 `scripts/check_site.py` 通过（0 错误）
+- [x] GitHub 仓库 `budgethomecoffee` 已创建并推送，Pages 已上线
+- [ ] **在 GitHub 仓库 Settings → Secrets and variables → Actions 添加 `DEEPSEEK_API_KEY`**（不填的话每日定时任务只会跳过生成并重新部署现有内容）
+- [ ] 打开 is-a.dev PR 并等合并（链接见上）；合并后执行 `set_domain.py` 切换
+- [ ] 用 GSC / Bing Webmaster 验证站点、提交 sitemap（`https://markmilk20020610-art.github.io/budgethomecoffee/sitemap.xml`）
 - [ ] 把 `config.json` 的 `contact_email` 改成你常用的邮箱（当前是 GitHub 邮箱）
-- [ ] 文章满 20–30 篇后申请 AdSense；同步注册 Payoneer
+- [ ] 文章满 20–30 篇后申请 AdSense；同步注册 Payoneer 与 Amazon Associates
+- [ ] 每日自动任务：仓库 Actions → Daily blog publish（已配置每天 07:00 UTC / 北京 15:00，可手动 Run workflow）
