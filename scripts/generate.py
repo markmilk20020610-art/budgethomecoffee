@@ -87,57 +87,41 @@ def wrap_title(title, width=22, max_lines=3):
         lines[-1] = lines[-1].rstrip(".,;:") + "…"
     return lines
 
-def make_cover(slug, title, cluster, brand):
+def make_cover(slug, title, cluster, brand_name):
+    import brand as brandmod
     h = int(hashlib.md5((slug + cluster).encode()).hexdigest(), 16) % len(PALETTES)
     c1, c2, ink = PALETTES[h]
     lines = wrap_title(title)
     tspans = "".join(
-        f'<text x="80" y="{300 + i*74}" font-family="Georgia, \'Times New Roman\', serif" font-size="62" font-weight="700" fill="{ink}">{xml_esc(l)}</text>'
+        f'<text x="80" y="{318 + i*74}" font-family="Georgia, \'Times New Roman\', serif" font-size="62" font-weight="700" fill="{ink}" filter="url(#tshadow)">{xml_esc(l)}</text>'
         for i, l in enumerate(lines))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient></defs>
-<rect width="1200" height="630" fill="url(#g)"/>
-<circle cx="1010" cy="120" r="210" fill="{ink}" opacity="0.07"/>
-<circle cx="1120" cy="520" r="150" fill="{ink}" opacity="0.08"/>
-<circle cx="90" cy="600" r="120" fill="{ink}" opacity="0.05"/>
-<g transform="translate(80,70)" opacity="0.95">
-  <rect width="54" height="54" rx="14" fill="{ink}" opacity="0.16"/>
-  <path d="M12 20h23v12a8 8 0 0 1-8 8h-7a8 8 0 0 1-8-8V20z" fill="{ink}"/>
-  <path d="M35 23h3a5 5 0 0 1 0 10h-3" fill="none" stroke="{ink}" stroke-width="3"/>
-</g>
-<text x="150" y="107" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="2" fill="{ink}" opacity="0.92">{xml_esc(brand.upper())}</text>
-<text x="80" y="205" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="{ink}" opacity="0.72">{xml_esc((cluster or "GUIDE").upper())}</text>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>
+<radialGradient id="hl" cx="18%" cy="0%" r="75%"><stop offset="0" stop-color="{ink}" stop-opacity="0.20"/><stop offset="1" stop-color="{ink}" stop-opacity="0"/></radialGradient>
+<radialGradient id="vg" cx="50%" cy="50%" r="75%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.38"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<filter id="tshadow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.38"/></filter>
+<filter id="es" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.42"/></filter>
+<linearGradient id="goldbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#b97a33"/></linearGradient>
+{brandmod.emblem_defs("c")}
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#hl)"/>
+<circle cx="1010" cy="140" r="230" fill="{ink}" opacity="0.06"/>
+<circle cx="1140" cy="540" r="160" fill="{ink}" opacity="0.07"/>
+<g filter="url(#es)">{brandmod.emblem_group("c", 872, 150, 270)}</g>
+<text x="80" y="205" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="4" fill="{ink}" opacity="0.78">{xml_esc((cluster or "GUIDE").upper())}</text>
 {tspans}
-<rect x="80" y="560" width="90" height="8" rx="4" fill="{ink}" opacity="0.85"/>
+<rect x="80" y="556" width="96" height="8" rx="4" fill="url(#goldbar)"/>
+<text x="196" y="566" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="{ink}" opacity="0.72">{xml_esc(brand_name.upper())}</text>
+<rect width="1200" height="630" fill="url(#vg)"/>
+<rect width="1200" height="630" filter="url(#grain)" opacity="0.10" style="mix-blend-mode:overlay"/>
 </svg>'''
     os.makedirs(COVERS, exist_ok=True)
     with open(os.path.join(COVERS, slug + ".svg"), "w", encoding="utf-8") as f:
         f.write(svg)
     return f"covers/{slug}.svg"
-
-def fetch_pexels(keyword, slug, api_key):
-    """Optional: download a free-license Pexels photo as the cover. Returns relative cover path or None."""
-    try:
-        url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode(
-            {"query": keyword, "orientation": "landscape", "per_page": 3})
-        req = urllib.request.Request(url, headers={"Authorization": api_key, "User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            d = json.loads(r.read().decode("utf-8"))
-        photos = d.get("photos") or []
-        if not photos:
-            return None
-        src = photos[0]["src"].get("large2x") or photos[0]["src"].get("large")
-        img_dir = os.path.join(ROOT, "site", "static", "img")
-        os.makedirs(img_dir, exist_ok=True)
-        req2 = urllib.request.Request(src, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req2, timeout=60) as r2:
-            data = r2.read()
-        with open(os.path.join(img_dir, slug + ".jpg"), "wb") as f:
-            f.write(data)
-        return f"img/{slug}.jpg"
-    except Exception as e:
-        print("Pexels cover failed, falling back to SVG:", e)
-        return None
 
 # ------------------------------------------------------------------ DeepSeek
 def call_deepseek(messages, api_key, model, temperature=0.7, max_tokens=4500):

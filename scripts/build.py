@@ -183,7 +183,7 @@ def layout(cfg, base, *, title, description, canonical_path, content, extra_head
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{base}/">{LOGO_SVG}<span>{esc(cfg["brand"])}</span></a>
+    <a class="brand" href="{base}/"><img class="logo-mark" src="{base}/static/logo.svg" alt="" width="38" height="38"><span>{esc(cfg["brand"])}</span></a>
     <nav class="nav" aria-label="Main">{nav_html}</nav>
   </div>
 </header>
@@ -191,7 +191,7 @@ def layout(cfg, base, *, title, description, canonical_path, content, extra_head
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand brand-footer" href="{base}/">{LOGO_SVG}<span>{esc(cfg["brand"])}</span></a>
+      <a class="brand brand-footer" href="{base}/"><img class="logo-mark" src="{base}/static/logo.svg" alt="" width="38" height="38"><span>{esc(cfg["brand"])}</span></a>
       <p class="footer-desc">{esc(cfg.get("description", ""))}</p>
       <p class="footer-small">{esc(cfg.get("affiliate_disclosure", ""))}</p>
     </div>
