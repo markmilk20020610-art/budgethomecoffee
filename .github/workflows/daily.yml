@@ -1,0 +1,80 @@
+name: Daily blog publish
+
+on:
+  schedule:
+    - cron: "0 7 * * *"          # 07:00 UTC = 15:00 Beijing time, every day
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many articles to generate"
+        default: "1"
+        required: false
+      dry_run:
+        description: "Dry run (no DeepSeek API call)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate articles with DeepSeek
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python scripts/generate.py --count "${{ github.event.inputs.count || 1 }}" --dry-run
+          else
+            python scripts/generate.py --count "${{ github.event.inputs.count || 1 }}"
+          fi
+
+      - name: Build static site
+        run: python scripts/build.py
+
+      - name: Notify IndexNow (Bing / Yandex)
+        run: python scripts/indexnow.py --limit 10
+        continue-on-error: true
+
+      - name: Commit new content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content site/static/covers
+          if git diff --cached --quiet; then
+            echo "No new content to commit"
+          else
+            git commit -m "chore: publish $(date -u +%F)"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

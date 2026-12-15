@@ -1,0 +1,33 @@
+# Keyword queue for Budget Home Coffee
+# format: keyword | cluster | intent | optional angle/title hint
+# The generator takes the first keyword that has no article yet.
+coffee to water ratio | Brewing Ratios | informational | Coffee to Water Ratio: The Only Chart You Need
+cold brew ratio by weight | Brewing Ratios | informational | Cold Brew Ratio by Weight: Concentrate vs Ready-to-Drink
+best budget espresso setup | Gear & Reviews | commercial | Best Budget Espresso Setup Under $500
+best espresso machine under 500 | Gear & Reviews | commercial | Best Espresso Machine Under $500 for Beginners
+why does cold brew taste sour | Troubleshooting | informational | Why Does Cold Brew Taste Sour? 5 Causes and Fixes
+why does french press coffee taste bad | Troubleshooting | informational | Why Does French Press Coffee Taste Bad?
+can you descale espresso machine with citric acid | Machine Care | informational | How to Descale an Espresso Machine with Citric Acid
+aeropress vs french press | Gear & Reviews | commercial | AeroPress vs French Press: Which Is Better for Beginners?
+best coffee grinder for espresso | Gear & Reviews | commercial | Best Coffee Grinder for Espresso Under $200
+latte at home without espresso machine | Milk & Iced Drinks | informational | Latte at Home Without an Espresso Machine: 3 Easy Ways
+coffee to water ratio pour over | Brewing Ratios | informational | Pour-Over Coffee Ratio: Grams, Cups, and Time
+why are espresso machines so expensive | Troubleshooting | informational | Why Are Espresso Machines So Expensive?
+best cold brew coffee maker | Gear & Reviews | commercial | Best Cold Brew Coffee Maker for Home
+coffee beans for espresso | Beans & Grinding | informational | Coffee Beans for Espresso: What to Buy at the Supermarket
+best french press ratio | Brewing Ratios | informational | French Press Ratio: How Much Coffee per Cup
+milk frother handheld | Milk & Iced Drinks | commercial | Milk Frother Handheld vs Electric: Which Froths Better?
+why does my coffee machine say descale | Troubleshooting | informational | Why Does My Coffee Machine Say Descale?
+is cold brew the same as iced coffee | Milk & Iced Drinks | informational | Is Cold Brew the Same as Iced Coffee?
+burr grinder settings | Beans & Grinding | informational | Burr Grinder Settings Chart for Every Brew Method
+espresso machine for beginners | Gear & Reviews | commercial | First Espresso Machine: 7 Mistakes Beginners Make
+coffee to water ratio cold brew | Brewing Ratios | informational |
+best pour over ratio | Brewing Ratios | informational |
+coffee grinder for espresso and drip | Beans & Grinding | commercial |
+best coffee grinder for pour over | Gear & Reviews | commercial |
+why does cold brew have more caffeine | Milk & Iced Drinks | informational |
+can you clean espresso machine with vinegar | Machine Care | informational |
+latte at home with milk frother | Milk & Iced Drinks | informational |
+aeropress vs pour over | Gear & Reviews | commercial |
+cold brew ratio concentrate | Brewing Ratios | informational |
+best budget espresso grinder | Gear & Reviews | commercial |
