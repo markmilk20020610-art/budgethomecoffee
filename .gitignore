@@ -1,6 +1,0 @@
-.env
-dist/
-dist_local/
-__pycache__/
-*.pyc
-.venv/
